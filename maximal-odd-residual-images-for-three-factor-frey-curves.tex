@@ -1,0 +1,1206 @@
+\documentclass[11pt]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array,longtable}
+\emergencystretch=1.5em
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Maximal odd residual images for three-factor Frey curves},pdfauthor={Yitzchak Shmalo}}
+\def\refkindlem{Lemma}\def\refkindprop{Proposition}\def\refkindthm{Theorem}
+\def\refkindsec{Section}\def\refkindcor{Corollary}
+\def\localrefkind#1:#2\stopkind{\csname refkind#1\endcsname}
+\newcommand{\localcref}[1]{\localrefkind#1\stopkind~\ref{#1}}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,nameinlink]{cleveref}}{\let\cref\localcref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}
+\title{Maximal odd residual images for three-factor Frey curves}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Research done in partnership with Axia
+(BRAG Research Partnership).}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $r\ge11$ be prime and $K=\mathbb Q(\zeta_r+\zeta_r^{-1})$.
+We prove that the Frey curves attached to the indices $1,2,3$ and
+any nonzero rational coefficient pair have maximal residual image
+over $K$ at every odd prime $\ell$. The image is $\GL_2(\F_\ell)$
+for $\ell\ne r$ and the subgroup with determinant $\pm1$ for $\ell=r$.
+Dyadic inertia acts through $\SL_2(\F_3)$ at some place above $2$,
+and at every such place for the specializations arising from
+$x^r+y^r=z^p$ and $x^{2p}+y^{2m}=z^r$. The curves are modular.
+These results address the Galois representations in the modular method
+and leave the elimination of newforms open.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 11G05, 11F80. Secondary 11D41, 11F41.
+
+\noindent\textit{Keywords.} Frey curves, residual Galois representations, inertia, generalized Fermat equations.
+
+\section{Introduction}\label{sec:intro}
+Can the choice of factors in a Frey curve force irreducibility at every
+odd residual prime? For the equations
+\begin{equation}\label{eq:equations}
+ a^r+b^r=z^p,\qquad x^{2p}+y^{2m}=z^r,
+\end{equation}
+with prime exponents $r\ge11$ and $p,m\ge5$, we use three quadratic
+factors indexed by $1,2,3$ in the maximal real
+subfield of the $r$th cyclotomic field. In both cases the action of inertia
+at a prime above $2$ suffices to rule out an invariant line, uniformly in
+the parameters of the curve.
+
+Freitas's construction for the first equation \cite{Fr} is described by Chen and
+Koutsianas \cite[section on signature $(r,r,p)$]{DP25}. Dieulefait and
+Freitas \cite{DF13} use Frey curves over $\mathbb Q(\sqrt{13})$ for the
+signature $(13,13,p)$. Freitas and Siksek \cite{FS15} give conditions under
+which the mod $p$ representations of a family of Frey curves over a totally
+real Galois field are irreducible for all $p$ outside a finite computable
+set, and Freitas \cite{Fr26} combines several of these curves to show that
+$x^r+y^r=Cz^p$ has no nontrivial primitive solution for infinitely many $C$
+and all sufficiently large $p$, with irreducibility for large $p$ taken from
+\cite{FS15}. For the second,
+Anni and Siksek \cite[Lemmas 4.1, 6.1 and 6.2]{AS16} use two quadratic
+factors and a square. Their curves have multiplicative reduction at $2$,
+and their irreducibility arguments in \cite[\S\S 8 and 10]{AS16} use
+bounds depending on the field or an analysis for specific small $r$.
+Billerey, Chen, Dieulefait and Freitas \cite[Proposition 8]{BCDF19}
+treat a different curve over $\mathbb Q(\sqrt{13})$ by methods including
+a comparison at $3$. For the wider context of generalized Fermat equations and Darmon's program, see Darmon and Granville~\cite{DG95},
+Ratcliffe and Grechuk~\cite{RG24}, Bennett, Chen, Dahmen, and Yazdani~\cite{BCDY15},
+Bennett, Mih\u{a}ilescu, and Siksek~\cite{BMS16}, Dahmen and Siksek~\cite{DS14},
+and Billerey, Chen, Dieulefait, and Freitas~\cite{BCDF25}; explicit bounds via
+inter-universal Teichm\"uller theory appear in Zhou~\cite{Zhou25a,Zhou25b}.
+A December 2026 manuscript of OpenAI~\cite{OpenAIBeal} claims a proof of the Beal conjecture in full;
+if correct, it excludes primitive solutions of both equations in \eqref{eq:equations}, and the results
+here concern the Galois representations used in the modular method.
+These results leave open a uniform Galois-image calculation for
+the three-factor Frey curves used here. Our main observation is that an unramified
+root of a single quartic detects exactly when the dyadic inertia image is
+abelian. For the indicated indices, a calculation in characteristic two
+rules out such a root at a suitable dyadic place.
+Dyadic inertia acting through $\SL_2(\F_3)$ already occurs for a Frey curve over
+$\mathbb Q(\sqrt2)$ in \cite[Proposition 5.4]{BCDDF18}, and the inertial field we use is the one
+in the image of inertia argument of \cite[\S 3]{BCDF19}. The new ingredients are the quartic test
+and the choice of the indices $1,2,3$, which works for every $r\ge11$.
+
+\subsection{The family and the results}
+
+\leavevmode\phantomsection\label{nt:rKth_s1}For a prime $r\ge 7$, choose a primitive $r$th root of unity $\zeta$ and put
+\[
+ K=\mathbb Q(\zeta+\zeta^{-1}),\qquad
+ \theta_j=\zeta^j+\zeta^{-j},\qquad 1\le j\le (r-1)/2.
+\]
+Let $F(T)=c+dT$ with $(c,d)\in\mathbb Q^2\setminus\{(0,0)\}$.
+For statements about parity use a coprime integral representative
+of $[c:d]$. We distinguish two classes relevant to \eqref{eq:equations},
+\begin{equation}\label{eq:classes}
+ \text{(I) }c\equiv2\pmod 4,\quad d\text{ odd},
+ \qquad
+ \text{(II) } c\text{ odd},\quad d\text{ even}.
+\end{equation}
+For distinct indices $i,j,k$ put $u=\theta_i$, $v=\theta_j$, $w=\theta_k$ and
+\begin{equation}\label{eq:triple}
+ U=(v-w)F(u),\qquad V=(w-u)F(v),\qquad W=(u-v)F(w).
+\end{equation}
+Thus $U+V+W=0$. Consider the curve over $K$
+\begin{equation}\label{eq:curve}
+ E_{i,j,k}\colon Y^2=X(X-U)(X+V).
+\end{equation}
+\leavevmode\phantomsection\label{nt:GKrho_s1}Write $G_K$ for the absolute Galois group of $K$ and $I_{\mathcal Q}$
+for an inertia subgroup at a finite prime $\mathcal Q$ of $K$.
+For a prime $\ell$ we denote the action on the $\ell$-torsion of an
+elliptic curve $E/K$ by $\bar\rho_{E,\ell}\colon G_K\to\GL_2(\F_\ell)$.
+
+\begin{theorem}\label{thm:main}
+Let $r\ge11$ be prime. For every $(c,d)\in\mathbb Q^2\setminus\{(0,0)\}$,
+the curve $E=E_{1,2,3}$ is a modular elliptic curve. For every odd
+prime $\ell$ we have
+\begin{equation}\label{eq:images}
+ \bar\rho_{E,\ell}(G_K)=
+ \begin{cases}
+ \GL_2(\F_\ell)&\ell\ne r,\\
+ \{g\in\GL_2(\F_r):\det g\in\{1,-1\}\}&\ell=r.
+ \end{cases}
+\end{equation}
+There is a prime $\mathcal Q\mid2$ at which the inertia image is
+isomorphic to $\SL_2(\F_3)$ and acts absolutely irreducibly for
+all odd $\ell$. In either class of \eqref{eq:classes} this holds at
+every $\mathcal Q\mid2$.
+\end{theorem}
+
+\leavevmode\phantomsection\label{nt:zl_s1}In particular, absolute irreducibility persists on restriction to
+$G_{K(\zeta_\ell)}$ for any primitive $\ell$th root of unity $\zeta_\ell$,
+as this extension is unramified above $2$. Both groups in \eqref{eq:images}
+are the largest possible given the determinant, which is cyclotomic
+by the Weil pairing. The calculations at $5$ and $r$ will require
+separate arguments. At $5$ we use the doubling map modulo $25$.
+At $r$ we use the first nonconstant term of the Legendre parameter
+in the local uniformizer.
+
+The choices $(c,d)=(a^2+b^2,ab)$ and
+$(c,d)=(2(a^2-b^2),a^2+b^2)$ give the two applications
+to \eqref{eq:equations}, as detailed in \cref{sec:frey}.
+The theorem requires no solution of either equation. It supplies the
+irreducibility and modularity steps. The elimination of Hilbert newforms
+is a separate problem.
+
+\section{A test on the four lines of the three-torsion}\label{sec:three}
+
+\leavevmode\phantomsection\label{nt:LDh_s2}We first work over a finite unramified extension $L/\mathbb Q_2$.
+Let $L^{\mathrm{nr}}$ be its maximal unramified extension and let $\sigma$
+be the automorphism of $L^{\mathrm{nr}}$ over $\mathbb Q_2$ inducing
+squaring on the residue field. Use a bar for reduction. For a unit
+$h$ of $L^{\mathrm{nr}}$ put
+\[
+ D(h)=\overline{\frac{\sigma(h)/h^2-1}{2}} .
+\]
+Expanding a product modulo $4$ gives $D(hh')=D(h)+D(h')$ and hence
+$D(h^{-1})=D(h)$.
+
+\begin{lemma}\label{lem:local}
+Suppose $U,V,W$ are units of $L$ with $U+V+W=0$.
+Put $\lambda=-V/U$ and let $E$ be given by \eqref{eq:curve}.
+For every odd prime $\ell$, the image of inertia on $E[\ell]$ is
+abelian if
+\begin{equation}\label{eq:obstruction}
+ D(\lambda)^2=\frac{(1+\bar\lambda)^2}{\bar\lambda}.
+\end{equation}
+Otherwise the image is isomorphic to $\SL_2(\F_3)$ and acts
+absolutely irreducibly.
+\end{lemma}
+
+\begin{proof}
+The invariants are
+\[
+ \Delta=16U^2V^2W^2,\qquad c_4=16(U^2+UV+V^2).
+\]
+Thus $v_L(\Delta)=4$, with $v_L(2)=1$, and $j(E)=c_4^3/\Delta$
+reduces to zero. To see potential good reduction directly, the model
+$y^2+txy+y=x^3$ has discriminant $t^3-27$ and $c_4=t^4-24t$.
+Any root of the monic polynomial
+$(t^4-24t)^3-j(E)(t^3-27)$ is integral and reduces to zero.
+The resulting model has unit discriminant and the same $j$-invariant
+as $E$, so the two curves become isomorphic over a finite extension.
+
+By the inertial field theorem as stated in \cite[\S 3, opening paragraph]{BCDF19},
+the field $L^{\mathrm{nr}}(E[\ell])$ is independent of the odd prime
+$\ell$ and is the minimal extension of $L^{\mathrm{nr}}$ giving good
+reduction. See also the discussion of Serre and Tate's result preceding
+\cite[Proposition 5.4]{BCDDF18}. \phantomsection\label{nt:e_s2}Its degree $e$ equals the order of the
+inertia image on $E[3]$. This extension is totally ramified, as one
+sees by removing the unramified part of the finite Galois extension
+$L(E[3])/L$. The change of discriminant between two Weierstrass models
+is a twelfth power. Comparing with a good model gives $12\mid 4e$,
+so $3\mid e$.
+
+The Weil pairing puts the inertia image on $E[3]$ in $\SL_2(\F_3)$,
+as inertia fixes roots of unity of odd order. It contains an element
+of order $3$, necessarily a nonidentity unipotent with a unique fixed
+line. If the group preserves a line over $\F_3$, it lies in a triangular
+subgroup of $\SL_2(\F_3)$. This subgroup is abelian since its two diagonal
+entries coincide. If the group preserves no such line, some conjugate
+of the unipotent has a different fixed line. In a basis on the two
+lines, powers of these elements give every upper and lower elementary
+unipotent matrix. These matrices generate $\SL_2(\F_3)$ by row reduction
+and have no common eigenline over any extension. The same generation
+argument works over every prime field. \phantomsection\label{nt:UL_s2}Indeed, writing $U_a,L_a$ for
+the upper and lower elementary unipotents of parameter $a$, the products
+$U_a L_{-1/a}U_a$ for $a\ne0$ give the anti-diagonal matrices with
+entries $a,-1/a$, and their products give all determinant-one diagonal
+matrices.
+
+The common inertial field identifies the abstract images for all odd
+$\ell$. For $\ell\ge5$ an image of order $24$ is of order prime to
+$\ell$. If it preserved a line over the algebraic closure, averaging a
+projection onto that line would give an invariant complement, making
+the image abelian. Conversely a commuting family of matrices always has
+a common eigenline over the algebraic closure.
+
+It remains to test for a fixed line on $E[3]$. Both $\lambda$ and
+$1-\lambda$ are units. \phantomsection\label{nt:fxy_s2}The substitution $X=Ux$ identifies $E$ up to
+quadratic twist with $y^2=f(x)=x(x-1)(x-\lambda)$. The twist acts by
+signs, so the four lines correspond equivariantly to the roots of
+\begin{equation}\label{eq:quartic}
+ P(X)=3X^4-4(1+\lambda)X^3+6\lambda X^2-\lambda^2 .
+\end{equation}
+Indeed a finite point $Q$ with $f(x)\ne0$ has $x(2Q)=x(Q)$ exactly
+when $2Q=-Q$. By the tangent formula this says
+$f'(x)^2=4f(x)(3x-1-\lambda)$, which expands to $P(x)=0$.
+No root of $f$ is a root of $P$.
+
+A fixed line is therefore equivalent to a root of $P$ in $L^{\mathrm{nr}}$.
+Any such root is integral and has $\bar x^2=\bar\lambda$ by reduction.
+\leavevmode\phantomsection\label{nt:x2Z_s2}For any integral lift $x$ of that residue put $x^2=\lambda+2Z$. Then
+\[
+ \frac{P(x)}4=2\lambda^2+6\lambda Z+3Z^2-(1+\lambda)x^3 .
+\]
+As $\sigma(x)\equiv\lambda\bmod 2$, we have
+$\sigma(x)^2\equiv\lambda^2\bmod 4$, giving
+$\bar Z^2=\overline{(\lambda^2-\sigma(\lambda))/2}=\bar\lambda^2 D(\lambda)$.
+Squaring the reduction of $P(x)/4$ and cancelling $\bar\lambda^3$
+now shows that $8\mid P(x)$ exactly under \eqref{eq:obstruction}.
+
+In that event $P(x+2Y)/8$ has integral constant term, unit linear
+coefficient $3x(x-1)(x-\lambda)$ and quadratic coefficient
+$9x^2-6(1+\lambda)x+3\lambda$ divisible by $2$. The cubic and quartic
+coefficients are $4(3x-1-\lambda)$ and $6$. Hence the reduction is
+linear with a simple root. Hensel's lemma in a finite unramified
+extension containing $x$ gives the required root.
+\end{proof}
+
+\section{The calculation in characteristic two}\label{sec:dyadic}
+
+Fix a prime $\mathcal Q\mid2$ of $K$. The completion is unramified
+over $\mathbb Q_2$, since roots of unity of odd order lie in unramified
+extensions by Hensel's lemma. Let $z$ denote the reduction of $\zeta$
+in a residue field containing it. Its order is $r$. In particular the
+reductions of the $\theta_i$ are nonzero and distinct. Indeed two
+elements with the same sum with their inverse are equal or inverse,
+by the quadratic equation they satisfy. A zero sum would force order
+dividing two. A reduction equal
+to one would force order three. For coprime integers $c,d$ the three
+quantities in \eqref{eq:triple} are units. This also shows that
+\eqref{eq:curve} is nonsingular.
+
+\begin{proposition}\label{prop:tests}
+Take coprime integers $c,d$ satisfying \eqref{eq:classes}. Write $u,v,w$ also for their reductions at
+$\mathcal Q$. Put
+\[
+ s=u+v+w,\qquad q=uv+vw+wu,\qquad H=(u+v)(u+w)(v+w).
+\]
+For $E_{i,j,k}$ and every odd $\ell$, the inertia image is abelian
+precisely in the cases in the following table. In every other case it
+is isomorphic to $\SL_2(\F_3)$ and acts absolutely irreducibly.
+\[
+\begin{array}{c|c}
+\text{Coefficients}&\text{Condition for abelian image}\\ \hline
+\text{(I)}&s=0\\
+\text{(II)},\quad 4\mid d&q=0\\
+\text{(II)},\quad d\equiv2\bmod4&q=H^2
+\end{array}
+\]
+For fixed $i,j$ and $\mathcal Q$, at most six remaining indices $k$
+satisfy at least one of the three conditions.
+\end{proposition}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:SRe_s3}Set $S=u+v$ and $R=(u+w)(v+w)$ in the residue field. For the lifts,
+$\sigma(\theta_i)=\theta_i^2-2$. It follows that
+$D(u-w)=w/(u+w)$, and subtracting the corresponding expression
+for $v$ gives $wS/R$. To compute $D(\lambda)$ we use
+\[
+ \lambda=\frac{(u-w)F(v)}{(v-w)F(u)},\qquad
+ \sigma(F(t))-F(t)^2=c-c^2-2d+(d-d^2)t^2-2cdt
+\]
+for $t=u,v$ before reduction.
+
+In case (I) the constant $c-c^2-2d$ is divisible by $4$. Dividing
+the last expression by $2F(t)^2$ and reducing gives the residue of
+$(d-d^2)/2$ for both $t$. Hence
+\[
+ D(\lambda)=\frac{wS}{R},\qquad
+ \bar\lambda=\frac{(u+w)v}{(v+w)u}.
+\]
+Equation \eqref{eq:obstruction} reads
+$w^2S^2/R^2=w^2S^2/(uvR)$. This is $R=uv$, or $s=0$.
+
+In case (II) put $\epsilon=\overline{d/2}$.
+We obtain $D(F(t))=\overline{(c-c^2)/2}+\epsilon t^2$, giving
+\[
+ D(\lambda)=\frac{wS}{R}+\epsilon S^2,\qquad
+ \bar\lambda=\frac{u+w}{v+w}.
+\]
+Thus \eqref{eq:obstruction} becomes
+$w^2S^2/R^2+\epsilon S^4=S^2/R$, equivalent to $q=\epsilon H^2$.
+This proves the table by \cref{lem:local}. For fixed $u,v$ the polynomials
+$s,q,q+H^2$ in $w$ have degrees $1,1,4$ because $S\ne0$. Distinct
+indices give distinct residues, yielding the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:uniform}
+For $(i,j,k)=(1,2,3)$ none of the three tests holds when $r\ge11$.
+At $r=7$ only $q=0$ holds.
+\end{lemma}
+
+\begin{proof}
+Let $T=z+z^{-1}$, so $T\ne0,1$ as $z$ has order $r\ge7$.
+Then $u=T$, $v=T^2$, $w=T^3+T$, and
+\[
+ s=T^2(T+1),\qquad q=T^2(1+T^2+T^3),\qquad H=T^5(1+T^3).
+\]
+Multiplying $1+T^2+T^3$ by $z^3$ gives $1+z+\cdots+z^6$, which
+vanishes exactly for $r=7$. For the last test, expansion gives
+\[
+ z^{14}(1+T^2+T^3+T^8+T^{14})=C(z)\,z^{14}C(z^{-1}),
+ \qquad C(Z)=Z^{14}+Z^8+Z^7+Z^4+1 .
+\]
+If $q=H^2$, the left hand side is zero. Inverting $z$ if necessary,
+we get $z^{14}=z^8+z^7+z^4+1$. Multiplying by $z^2$, then squaring
+and reducing by this relation at each step, gives
+\begin{align*}
+ z^{16}&=z^{10}+z^9+z^6+z^2,\\
+ z^{32}&=z^{13}+z^{11}+z^{10}+z^7+z^6+z^4+1,\\
+ z^{64}&=z^{13}+z^7+z^4+z,\\
+ z^{128}&=z^8+z^5.
+\end{align*}
+Now $z^{127}=z^7+z^4$ satisfies $X^2+X+1=0$ by $C(z)=0$.
+Its order would be three, which is impossible in a group of prime
+order $r\ge7$.
+\end{proof}
+
+\begin{lemma}\label{lem:all}
+For $r\ge11$ and any coprime integers $c,d$, at least one prime
+above $2$ gives nonabelian inertia on $E_{1,2,3}[3]$.
+\end{lemma}
+
+\begin{proof}
+By \cref{prop:tests} and \cref{lem:uniform} we need only consider odd $d$ with
+$c/d\equiv0,1,3\bmod4$. \phantomsection\label{nt:ab_s3}Divide $F$ by $d$, leaving $\lambda$ unchanged,
+and write $c/d\equiv a+2b\bmod4$ with $a,b\in\{0,1\}$. Here and below
+we retain the original meaning of $c,d$ in the ratio $c/d$.
+\leavevmode\phantomsection\label{nt:Q_s3}Use $S,R$ as in the proof of \cref{prop:tests} and put $Q=(u+a)(v+a)$
+in the residue field. For $t=u,v$ one obtains
+\[
+ D(t+c/d)=\frac a{t+a}+\frac{1+a+b}{(t+a)^2}.
+\]
+Indeed the reduced numerator before dividing by $(t+a)^2$ is
+the residue of $((c/d)-(c/d)^2-2)/2-(c/d)t$. Thus
+\[
+ D(\lambda)=\frac{wS}R+\frac{aS}Q+\frac{(1+a+b)S^2}{Q^2},
+ \qquad \frac{(1+\bar\lambda)^2}{\bar\lambda}
+          =\frac{(w+a)^2S^2}{RQ}.
+\]
+The abelian condition of \cref{lem:local} becomes
+\[
+ \big(wQ^2+aRQ+(1+a+b)SR\big)^2+(w+a)^2RQ^3=0 .
+\]
+With $u=T$, $v=T^2$, $w=T^3+T$, direct expansion gives the following
+left sides in the three cases.
+\[
+\begin{array}{c|l}
+ c/d\bmod4 & \text{Polynomial}\\\hline
+ 0&T^{10}(T+1)^2(T^3+T^2+1)(T^6+T^3+1)\\
+ 1&T^2(T+1)^6(T^3+T+1)^2(T^3+T^2+1)(T^4+T^3+1)\\
+ 3&T^2(T+1)^2(T^{17}+T^{15}+T^{14}+T^{11}+T^5+T^4+1)
+\end{array}
+\]
+Omit the powers of $T,T+1$ and replace $(T^3+T+1)^2$ by $T^3+T+1$
+in the middle row, which does not change vanishing at admissible $T$.
+Substitution of $T=Z+Z^{-1}$ gives symmetric Laurent polynomials
+whose nonnegative exponents with coefficient one are, respectively,
+\[
+ \{0,2,3,5,7,8,9\},\qquad \{0,1,3,4,5,10\},\qquad
+ \{0,1,2,4,5,6,10,13,14,17\}.
+\]
+
+If inertia were abelian at every prime above $2$, the corresponding
+Laurent polynomial would vanish at every primitive $r$th root in
+characteristic two. Indeed all choices of the image of $\zeta$ occur
+under the embeddings into the maximal unramified extension of
+$\mathbb Q_2$. Reduce exponents modulo $r$ and add coefficients in
+$\F_2$. The resulting polynomial of degree at most $r-1$ is divisible
+by $1+Z+\cdots+Z^{r-1}$, and its constant term is one by symmetry.
+All coefficients must therefore be one. Counting terms gives
+$r\le13,11,19$ in the respective rows. In the first row at $r=11,13$
+and the second row at $r=11$, the coefficient of $Z$ is zero. In the
+third row at $r=11,13,17,19$, the coefficients at the respective
+exponents $1,1,4,2$ are zero. This excludes every possibility.
+\end{proof}
+
+\begin{proof}[Proof of the inertia and modularity assertions of \cref{thm:main}]
+For coprime integral coefficients apply
+\cref{lem:local}, \cref{prop:tests}, \cref{lem:uniform} and \cref{lem:all}.
+Scaling both coefficients by a nonzero rational number multiplies
+$U,V$ by that number and gives a quadratic twist. This preserves the
+projective image and the invariant lines. At a place where the
+original inertia on the three-torsion gives $\SL_2(\F_3)$, the
+twisted inertia still has order divisible by three, since the
+projective kernel has order at most two. It has no invariant line
+and has determinant one, hence is again $\SL_2(\F_3)$ by the
+unipotent argument. Potential good reduction persists under twisting,
+so the common inertial field argument for the twisted curve gives the
+conclusion in every odd characteristic. In particular there is no $5$-isogeny over $K$, as its kernel would be
+a stable line. The field $K$ is totally real and unramified at $5$,
+so $\sqrt5\notin K$. Thorne's modularity theorem, in the form
+\cite[Theorem 4]{AS16}, gives modularity under precisely
+these hypotheses.
+\end{proof}
+
+\section{The global image away from the ramified prime}\label{sec:global}
+
+\begin{lemma}\label{lem:count}
+Let $\ell\ge5$ be prime. Suppose $G\subseteq\GL_2(\F_\ell)$ acts
+irreducibly and its projective image $M$ contains $A_4$. If $M$ has
+an element of order at least six, or if $\ell$ divides $|M|$, then
+$G$ contains $\SL_2(\F_\ell)$.
+\end{lemma}
+
+\begin{proof}
+If $\ell\mid |G|$, Cauchy's theorem gives a nonidentity unipotent.
+Irreducibility supplies a conjugate with a distinct fixed line. The
+elementary matrix argument in \cref{lem:local} gives the conclusion.
+
+Suppose $\ell\nmid |G|$. A nonidentity element of $M$ has exactly
+two fixed points on $\mathbb P^1(\overline{\F}_\ell)$, since a lift
+is semisimple and nonscalar. Point stabilizers are cyclic. Indeed, in
+coordinates with the fixed point at infinity, the multiplier of an
+affine transformation determines it within the stabilizer, since the
+translation kernel would have $\ell$-power order. Write $m=|M|$ and
+let $n_j>1$ be the stabilizer orders for the finitely many orbits
+with nontrivial stabilizer. Counting pairs of a nonidentity element
+and a fixed point gives
+\[
+ \sum_j (1-1/n_j)=2-2/m.
+\]
+There are two or three terms since $m\ge12$. Two would force both
+$n_j=m$, making $M$ cyclic. For three, order the $n_j$ increasingly.
+Their reciprocals sum to more than one, so $n_1=2$. If some element
+has order at least six, its fixed point gives $n_3\ge6$, forcing
+$n_2=2$. The equality then gives $n_3=m/2$. A cyclic subgroup of
+index two would contain $A_4$, which is generated by elements of order
+three. This is impossible.
+\end{proof}
+
+Here is the local order estimate we need. We give details of the
+formal group argument to distinguish the use of unramifiedness here
+from the calculation at $r$.
+
+\begin{lemma}\label{lem:order}
+Let $L$ be a finite unramified extension of $\mathbb Q_\ell$ with
+$\ell\ge5$. Suppose an elliptic curve over $L$ has an integral model
+$Y^2=X^3+AX^2+BX$ reducing to a smooth or nodal cubic.
+Its projective inertia image on $\ell$-torsion contains an element
+of order at least $\ell-1$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:TZ_s4}Recall the formal group at infinity. In coordinates $T=-X/Y$,
+$Z=-1/Y$, the equation $Z=T^3+AT^2Z+BTZ^2$ gives a unique integral
+series $Z(T)$ starting with $T^3$. Its values at parameters of positive
+valuation give the points reducing to infinity, including the identity
+at $T=0$. For two parameters $T_1,T_2$ the secant $Z=mT+b$ has
+integral power series coefficients, since
+$m=(Z(T_1)-Z(T_2))/(T_1-T_2)$ and $b=Z(T_1)-mT_1$.
+Taking the negative of the third intersection parameter gives the sum
+\[
+ T_1+T_2+\frac{b(A+2Bm)}{1+Am+Bm^2}.
+\]
+The denominator is a unit series. These formulas reduce to the same
+law at the smooth identity of the special cubic. Thus the multiplication
+series $[\ell](T)=\ell T+\cdots$ reduces to multiplication by $\ell$
+there. This reduced series is nonzero. On the smooth locus the
+multiplication map is nonconstant since it fixes both the identity and
+a nonidentity point of order two coming from a simple root of the cubic.
+A nonconstant map of smooth curves induces a nonzero series on local
+parameters.
+
+Let $N$ be the least degree with a unit coefficient in $[\ell](T)$.
+Comparing terms of degree $N$ in the homomorphism identity modulo $\ell$
+gives $(X+Y)^N=X^N+Y^N$. \phantomsection\label{nt:h_s4}Thus $N=\ell^h$ for some $h\ge1$, since
+if $N=\ell^h b'$ with $\ell\nmid b'$ and $b'>1$, the mixed coefficient
+at $X^{\ell^h}Y^{N-\ell^h}$ would be $b'$ in the residue field.
+
+Normalize $v(\ell)=1$. Since $L$ is unramified, coefficients below
+degree $N$ have valuation at least one. At a nonzero root of positive
+valuation the terms of degrees $1,N$ must have equal valuation, giving
+$v(T)=1/(N-1)$. Take $\pi^{N-1}=\ell$. Then
+$[\ell](\pi X)/(\ell\pi)$ converges for integral $X$ and reduces to
+$X+aX^N$ for some $a\ne0$. Its $N$ simple roots in the residue
+algebraic closure lift uniquely by Hensel's lemma after a finite
+unramified extension followed by adjoining $\pi$. Hence exactly $N$
+points of $\ell$-torsion reduce to the identity, and $N=\ell$ or $\ell^2$.
+
+Over the maximal unramified extension, adjoining $\pi$ gives a cyclic
+extension of degree $N-1$ by Eisenstein's criterion and the presence
+of the $(N-1)$st roots of unity. \phantomsection\label{nt:om_s4}An inertia element sending $\pi$ to
+$\omega\pi$ for a primitive such root acts on the leading residues
+$T/\pi$ by multiplication by $\bar\omega$. It permutes the nonzero
+points just obtained in a single cycle. For $N=\ell^2$ this gives
+order $\ell^2-1$ on the torsion and projective order at least $\ell+1$,
+since the scalar subgroup has size at most $\ell-1$.
+
+For $N=\ell$ the points form a line. On it the multiplier is the
+cyclotomic character, since $T/(\zeta_\ell-1)$ for a nonzero point
+is a unit by Eisenstein's criterion. Indeed, for inertia $\tau$,
+the residues of $\tau(T)/T$ and
+$\tau(\zeta_\ell-1)/(\zeta_\ell-1)$ agree. The first is the action
+on the line by the linear term of formal multiplication and the second
+is the cyclotomic character by geometric summation. The quotient
+character is trivial by the Weil pairing. The element just constructed
+therefore has projective order $\ell-1$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:images} for $\ell\ne5,r$]
+For $\ell\ne r$ the field $K$ is unramified at $\ell$. The determinant
+is onto by the Weil pairing and total ramification of
+$\mathbb Q_\ell(\zeta_\ell)/\mathbb Q_\ell$. At $\ell=3$ the inertia
+at $2$ already supplies $\SL_2(\F_3)$.
+
+Let $\ell\ge5$, $\ell\ne r$. Choose a dyadic place with inertia image
+$\SL_2(\F_3)$. Its projective image is $A_4$. Indeed the center of $\SL_2(\F_3)$ consists of $\{\pm I\}$
+by commuting with the elementary matrices. The central involution maps
+to $-I$ since it has determinant one and order two, and no noncentral
+element acts by a scalar. The quotient acts faithfully on the four
+lines over $\F_3$, has order twelve, and is generated by three-cycles.
+
+For the local calculation choose a coprime integral representative
+of $[c:d]$. This only changes the model by a quadratic twist,
+preserving its projective representation. The reductions of $u,v,w$
+are distinct at $\ell$ by the root of unity argument of
+\cref{sec:dyadic}. No two of $F(u),F(v),F(w)$ can vanish there,
+as that would make both normalized coefficients divisible by $\ell$.
+Thus the cubic has three distinct roots in the reduction or a double
+root and a distinct simple root. By \cref{lem:order} we have a
+projective element of order at least $\ell-1$. For $\ell\ge7$,
+\cref{lem:count} gives $\SL_2(\F_\ell)$ in the image, and the
+determinant finishes the proof.
+\end{proof}
+
+\section{The residual prime five}\label{sec:five}
+
+We prove the full image assertion at $\ell=5$ for every $r\ge11$.
+The order estimate in \cref{lem:order} can give just four. We use
+the effect of lifting a point of order five on the Legendre parameter.
+
+\begin{lemma}\label{lem:lift}
+Suppose $L/\mathbb Q_5$ is finite unramified, $\lambda,1-\lambda$
+are units of $L$, and $y^2=x(x-1)(x-\lambda)$ has a point of order
+five over $L^{\mathrm{nr}}$ with nonidentity reduction. Let $\sigma$
+induce fifth powering on residues over $\mathbb Q_5$, and put
+$H(X)=X^2-X+1$. Then
+\begin{equation}\label{eq:five}
+ 2H(\lambda)\frac{\sigma(\lambda)-\lambda^5}{5}
+      +\lambda^5(\lambda^2-1)\equiv0\pmod5 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:abST_s5}For such a point $P$ let $a=x(P)$, $b=x(2P)$, $S=a+b$, $T=ab$.
+Both coordinates are integral because their reductions are finite.
+They are distinct and $x(4P)=a$. By the tangent formula,
+\[
+ x(2P)=\frac{(a^2-\lambda)^2}{4a(a-1)(a-\lambda)} .
+\]
+Thus $a$ and $b$ are roots of $(X^2-\lambda)^2-4T(X-1)(X-\lambda)$.
+The remainder on division by $X^2-SX+T$ gives the two identities
+\[
+ S^3-6ST-2\lambda S+4(1+\lambda)T=0,\qquad
+ 5T^2-(S^2+2\lambda)T+\lambda^2=0 .
+\]
+Multiplying the first by $S^2+2\lambda$ and using the second gives
+\begin{equation}\label{eq:mutual}
+ S^5-10\lambda^2 S+4\lambda^2(1+\lambda)
+        +5(4+4\lambda-6S)T^2=0 .
+\end{equation}
+Put $f(X)=X^2(1+X)$. Modulo $5$ we have
+\[
+ \sigma(S)\equiv S^5\equiv f(\lambda),\qquad
+ \sigma(T)\equiv T^5\equiv\lambda^6/H(\lambda).
+\]
+Indeed $(S^2+2\lambda)T\equiv\lambda^2$, so both factors are units
+and $(S^2+2\lambda)^5\equiv\lambda^4 H(\lambda)$.
+
+Write $\delta=(\sigma(\lambda)-\lambda^5)/5$. Apply $\sigma$ to
+\eqref{eq:mutual} modulo $25$, using
+$\sigma(S)^5\equiv f(\lambda)^5\bmod 25$ and the linear Taylor
+expansion of $f(\lambda^5+5\delta)$. After division by $5$ and
+multiplication by $H(\lambda)^2$, we obtain, at $X=\lambda$,
+\begin{align*}
+ &H(X)^2\left(\frac{f(X)^5+4f(X^5)}5+
+      4f'(X^5)\delta-2X^{10}f(X)\right)\\
+ &\hspace{35mm}+(4+4X^5-6f(X))X^{12}\equiv0\pmod5.
+\end{align*}
+The fraction is an integral polynomial. Expanding modulo $5$ gives
+\[
+ X^5(X-1)^5 H(X)\big(2H(X)\delta+X^5(X^2-1)\big).
+\]
+The factors outside the parentheses are units at $\lambda$, proving
+\eqref{eq:five}.
+\end{proof}
+
+\begin{proposition}\label{prop:five}
+For the curve of \cref{thm:main} with $r\ge11$,
+$\bar\rho_{E,5}(G_K)=\GL_2(\F_5)$.
+\end{proposition}
+
+\begin{proof}
+Choose coprime integral coefficients and use the Legendre
+curve of parameter $\lambda=-V/U$. The projective action is unchanged.
+At every prime above $5$, no $\theta_i$ reduces to an element of
+$\F_5$. In fact equality of $z^i+z^{-i}$ with its fifth power for a
+root $z$ of order $r$ would imply $5\equiv\pm1\bmod r$. Thus every
+$F(\theta_i)$ is a unit, and $\lambda,1-\lambda$ are units.
+
+Suppose the global image has order prime to five. The Legendre curve
+has the same property, as the scalar group has order four. At each
+place over $5$, the case $N=25$ in the proof of \cref{lem:order}
+would give a projective element of order at least six, contrary to
+\cref{lem:count} and the dyadic $A_4$. Thus $N=5$ and exactly five
+of the $25$ points reduce to the identity. Choose a point with
+nonidentity reduction and average it over the inertia image, dividing
+by its order in $\F_5$. The average has the same reduction because
+inertia fixes the residue field, and it is defined over the maximal
+unramified extension. Therefore \cref{lem:lift} applies at every
+prime above $5$.
+
+\leavevmode\phantomsection\label{nt:XY_s5}Write $X=\theta_1$, so that $\theta_2=X^2-2$ and $\theta_3=X^3-3X$.
+Since $\sigma$ sends $\zeta$ to $\zeta^5$, we have
+$\sigma(X)=Y=X^5-5X^3+5X$. Cancelling $X-2$ in the ratio of the
+differences gives $\lambda=A(X)/B(X)$ with
+\[
+ A=X(X+2)(c+d(X^2-2)),\qquad B=(X^2+X-1)(c+dX).
+\]
+The denominator is a unit, since $\theta_2-\theta_3=-(X-2)(X^2+X-1)$.
+Multiplying \eqref{eq:five} by $B^{12}$ and using
+$B(Y)\equiv B^5\bmod5$ shows that the reduction of $X$ must be a root of the polynomial
+\begin{equation}\label{eq:poly}
+ M(X)=2(A^2-AB+B^2)\frac{A(Y)B^5-A^5B(Y)}5
+          +A^5(A^2-B^2)B^5 .
+\end{equation}
+Here $M\in\F_5[X]$ and the division is exact over $\mathbb Z[X]$ before reduction. All
+embeddings of $K$ into the maximal unramified extension of $\mathbb Q_5$
+are allowed, so $M(z+z^{-1})=0$ for every $z$ of order $r$ over $\F_5$.
+
+Here is the finite calculation ruling this out. The degree of $M$ is
+at most $43$ by $\deg A\le4$, $\deg B\le3$. Only $c,d$ modulo $25$
+matter. Scaling by a unit modulo $25$ preserves $M$ modulo $5$ since
+its two summands are homogeneous in $c,d$ of degrees $8$ and $12$,
+both divisible by four. A complete set of pairs to check is
+\[
+ (c,1)\quad(0\le c<25),\qquad (1,5j)\quad(0\le j<5).
+\]
+\leavevmode\phantomsection\label{nt:nibj_s5}Write $M(Z+Z^{-1})=\sum_{i=-43}^{43} n_iZ^i$ in $\F_5[Z,Z^{-1}]$.
+The following table gives the calculation, with the degree of a nonzero
+$M$ read from the largest exponent with nonzero coefficient.
+\[
+ \begin{array}{c|r|r|r}
+  \deg M&\text{pairs}&\text{pairs and primes tested}&
+        \text{constant coefficient vectors}\\\hline
+  19&1&19&0\\
+  34&4&76&0\\
+  43&25&475&0
+ \end{array}
+\]
+All $30$ polynomials are nonzero, so $r>87$ is impossible since the
+$(r-1)/2$ different sums $z+z^{-1}$ would give more than $43$ roots.
+For each prime $11\le r\le87$ the vector in the last column is
+\[
+ b_j=\sum_{\substack{-43\le i\le43\\i\equiv j\bmod r}} n_i,\qquad
+ 0\le j<r .
+\]
+It would have to be constant, since $\sum_{j=0}^{r-1}b_j Z^j$ would
+be divisible by $1+Z+\cdots+Z^{r-1}$. The table can be reproduced
+by the following operations, implemented with integer coefficients
+in \texttt{check5.py}.
+\begin{enumerate}
+\item Substitute $X=Z+Z^{-1}$ into $A,B$. In these Laurent polynomials
+multiply exponents by $5$ to obtain $A(Y),B(Y)$.
+\item Multiply by convolution, divide each coefficient of the numerator
+in \eqref{eq:poly} by $5$ exactly, then form $M$ and reduce modulo $5$.
+\item For each of the $19$ primes in the interval, start with $r$ zeros
+and add each $n_i$ into position $i\bmod r$ modulo $5$. Compare all
+entries with the entry in position zero.
+\end{enumerate}
+The contradiction shows that five divides the image order. Now
+\cref{lem:count} and the determinant give the result.
+\end{proof}
+
+\section{The ramified residual prime}\label{sec:ram}
+
+\leavevmode\phantomsection\label{nt:ptne_s6}Throughout this section $r\ge11$. Let $L$ be the completion of $K$
+at the unique prime above $r$ and write $t=\theta_1-2$. We use the
+valuation $\nu$ with $\nu(t)=1$. Indeed
+$-t=(1-\zeta)(1-\zeta^{-1})$, and the Eisenstein polynomial
+$\Phi_r(1+X)$ for $\zeta-1$ gives total ramification. Hence $t$ is
+a uniformizer of $L$ and $e=\nu(r)=(r-1)/2$.
+
+\begin{lemma}\label{lem:variation}
+For the triple $1,2,3$, the Legendre model of parameter $\lambda=-V/U$
+has good reduction over $L$. There is a $\lambda_*\in\{8/5,32/5\}$
+such that $\nu(\lambda-\lambda_*)$ is one or two.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{nt:h_s6}Use coprime integral $c,d$ and set $h=c+2d$. Since $\theta_2-2=4t+t^2$
+and $\theta_3-2=9t+6t^2+t^3$, we get
+\[
+ \lambda=\frac{8+6t+t^2}{5+5t+t^2}\,
+             \frac{h+4dt+dt^2}{h+dt}.
+\]
+For $r\nmid h$ subtract $8/5$ with denominator
+$5(5+5t+t^2)(h+dt)$. The numerator has constant term zero and
+coefficients $-10h+120d$ and $-3h+120d$ at $t,t^2$, respectively.
+They cannot both vanish modulo $r$ since their difference is $-7h$.
+An integer divisible by $r$ has valuation at least $e\ge5$, giving
+the claim in this case.
+
+For $r\mid h$, including $h=0$, the integer $d$ is a unit and the
+second fraction differs from $4+t$ by $-(3+t)h/(h+dt)$ of valuation
+at least $e-1$. Now
+\[
+ 5(8+6t+t^2)(4+t)-32(5+5t+t^2)=18t^2+5t^3 .
+\]
+Thus $\nu(\lambda-32/5)=2$. Both possible residues avoid $0$ and
+$1$, giving good reduction.
+\end{proof}
+
+\leavevmode\phantomsection\label{nt:ORC_s6}Write $C$ for the Legendre curve over $L$ and $C_0$ for its special
+fiber over the algebraic closure $\kappa$ of $\F_r$. Let $\mathcal O$
+be the valuation ring of $L^{\mathrm{nr}}$ and put
+\[
+ k=\nu(\lambda-\lambda_*),\qquad R=\mathcal O/(t^{k+1}).
+\]
+The ring $R$ has characteristic $r$ because $k+1\le e$. Its Frobenius
+kills the maximal ideal and its image maps isomorphically onto
+$\kappa$, giving a constant subfield. Let $C_R$ be the Legendre curve
+over $R$ and write $C_0$ also for the constant curve over $R$.
+Modulo $t^k$ the two curves agree. Over $R$ their parameters differ,
+since the image of $\lambda_*$ is the constant $\lambda_0\in\F_r$
+lifting the residue of $\lambda$.
+
+\begin{lemma}\label{lem:nonconstant}
+There is no isomorphism of elliptic curves $C_0\to C_R$ over $R$.
+\end{lemma}
+
+\begin{proof}
+After precomposing with a constant automorphism we could arrange for
+such an isomorphism to reduce to the identity. It would respect the
+three labeled nonidentity two-torsion sections, since $2$ is a unit
+and the sections lift uniquely. The pullback of the $x$-coordinate
+has at most a double pole at the identity, so is $ax+b$ for $a,b\in R$.
+Indeed, away from infinity every regular function has the form
+$A(x)+B(x)y$ with polynomial $A,B$. The monomials $x^i$ and $x^jy$
+have distinct pole orders $2i$ and $2j+3$ with unit leading coefficients,
+so the highest pole cannot cancel even over $R$. The sections at
+$0,1$ now give $b=0,a=1$. The last section would give
+$\lambda=\lambda_0$ in $R$, a contradiction.
+\end{proof}
+
+\subsection{Frobenius over the truncated valuation ring}
+
+We give the descent details needed for this nonreduced base.
+The relative Frobenius $F_R\colon C_R\to C_0$ raises the coordinates
+to the $r$th power, since $\lambda^r=\lambda_0$ in $R$. The same
+description applies to the relative Frobenius of $C_0$ to itself.
+Both are finite faithfully flat of degree $r$. Indeed on affine
+Weierstrass charts the source coordinates satisfy monic equations
+of degree $r$ over the target. There is a unique point above each
+closed point, and the completed local ring map in corresponding
+parameters is
+\[
+ R[[s]]\longrightarrow R[[x]],\qquad s\longmapsto x^r .
+\]
+One can use the parameter $-X/Y$ at infinity and translate a lift of
+any closed point and its image to the identities, using smoothness.
+The completed module is free of rank $r$, which suffices by faithful
+flatness of completion for these Noetherian local rings.
+
+A homomorphism from either curve with zero differential at the identity
+has zero differential everywhere by translation. Its formal series
+therefore has only powers of degree divisible by $r$. In particular
+it kills the kernel of relative Frobenius as a group scheme, since that
+kernel is supported at infinity and is cut out by $x^r$ in the parameter
+there. Such a homomorphism factors through relative Frobenius. More
+generally, a homomorphism killing the kernel of a finite faithfully
+flat group homomorphism descends through it. Indeed the two maps from
+the fiber product agree after applying the given homomorphism, since
+the two points differ by a kernel element. Descent can be checked
+locally with affine target, shrinking on the base using closedness of
+the finite map. On functions it is the equalizer
+$A\to B\mathrel{\substack{\longrightarrow\\[-0.45em]\longrightarrow}} B\otimes_A B$ for a faithfully flat ring map
+$A\to B$, which is exact after faithfully flat tensoring by $B$ because
+the new cover has a section. The descended map respects addition by
+the same surjectivity.
+
+We also use that a morphism between these curves which reduces to an
+isomorphism is itself an isomorphism. The underlying spaces already
+agree, and flatness identifies the graded pieces of the structure
+sheaves for the maximal ideal filtration with the special fiber sheaves
+tensored with the corresponding graded pieces of $R$. The map is
+therefore an isomorphism on each piece, hence on the finite filtration.
+
+Multiplication by $r$ on $C_R$ has zero differential, so it factors as
+\begin{equation}\label{eq:VF}
+ [r]=V_R\circ F_R,\qquad V_R\colon C_0\longrightarrow C_R.
+\end{equation}
+The reduction $V_0$ of $V_R$ has degree $r$ since $[r]$ on the special
+fiber has degree $r^2$. For the latter fact, the divisor of
+$x(P)-x(Q)$ on the product of the special curve with itself consists
+of the diagonal and the graph of negation minus twice each coordinate
+divisor at infinity, as seen at their generic points. Pulling back the
+divisor class by $([n],\mathrm{id})$ gives
+$\deg[n-1]+\deg[n+1]=2\deg[n]+2$ for $2\le n<r$.
+The multiplications in this range and $[r]$ are nonconstant by their
+differentials or, for $[r]$, their action on two-torsion. Since $[2]$
+is separable with four kernel points, the recurrence gives the stated
+degree.
+
+\begin{proposition}\label{prop:ramified}
+The order of the image of the local Galois group on $C[r]$ is
+divisible by $r$.
+\end{proposition}
+
+\begin{proof}
+We use a fact about the series $[r](T)$ at infinity. For any root
+$\alpha$ of positive valuation, dividing by $T-\alpha$ leaves an
+integral series over a complete finite extension containing $\alpha$.
+This follows by expanding the differences $T^i-\alpha^i$ and using
+convergence of the resulting coefficient sums. On reduction this
+operation divides by $T$. Thus the initial degree of the reduced
+series bounds the number of points of $C[r]$ reducing to infinity,
+including the identity.
+
+Suppose first that $V_0$ is separable. It is then \'etale by translation
+and has $r$ kernel points. The Frobenius is bijective on geometric
+points, and the reduced multiplication series starts in degree $r$
+by \eqref{eq:VF}. At most $r$ of the $r^2$ points of $C[r]$ reduce
+to the identity. If the image order were prime to $r$, we could
+average a point with nonidentity reduction over inertia as in
+\cref{prop:five}. This gives a point $P$ of order $r$ over
+$L^{\mathrm{nr}}$ with nonidentity reduction. It extends to a section
+by properness. Over $R$, $F_R(P)$ is constant because Frobenius
+kills the maximal ideal. Its reduction generates $\ker V_0$.
+By \eqref{eq:VF}, $V_R$ therefore kills the entire constant subgroup
+$(\ker V_0)_R$, since this group is \'etale. Descending $V_R$ through
+the constant isogeny $(V_0)_R$ gives a map $C_0\to C_R$ reducing to
+the identity. It would be an isomorphism, contrary to
+\cref{lem:nonconstant}.
+
+Now suppose $V_0$ is inseparable. As its degree is $r$, it is purely
+inseparable, so the reduced $[r]$ has its full degree $r^2$ at the
+identity. Its formal series starts in degree $r^2$ and all geometric
+$r$-torsion points in characteristic zero reduce to the identity.
+The differential of $V_R$ cannot vanish. Otherwise $V_R$ would
+factor through the relative Frobenius of the constant curve, leaving
+a map $C_0\to C_R$ of degree one on the special fiber. This again
+contradicts \cref{lem:nonconstant}.
+
+Write $[r](T)=\sum_{j\ge1}a_j T^j$ on the integral Legendre model,
+with $T=-X/Y$. Then
+\begin{equation}\label{eq:vals}
+\begin{gathered}
+ a_1=r,\qquad \nu(a_j)\ge e\quad(1\le j<r),\\
+ \nu(a_j)\ge k\quad(1\le j<r^2),\qquad
+ \nu(a_r)=k,\qquad \nu(a_{r^2})=0 .
+\end{gathered}
+\end{equation}
+Indeed, over $\mathcal O/(r)$ the multiplication map has zero
+differential everywhere. Modulo $t^k$ the curve is constant, giving
+the second bound. Modulo $t^{k+1}$ the coefficient of $T^r$ equals
+the nonzero linear coefficient of $V_R$ as $F_R$ sends the parameter
+to $T^r$. This proves the exact valuation at $r$.
+
+For a nonzero torsion parameter of valuation $s>0$, the minimum of
+\[
+ e+s,\qquad k+rs,\qquad r^2s
+\]
+must occur at least twice by \eqref{eq:vals}. Every omitted term
+has larger valuation than one of these three. Since
+$(e-k)/(r-1)>k/(r^2-r)$ for $e\ge5$ and $k\le2$, it follows that
+$s$ is either $(e-k)/(r-1)$ or $k/(r^2-r)$.
+The sum of the $r^2-1$ valuations equals $e$. Indeed, divide
+$[r](T)/T$ by all the corresponding linear factors. The quotient has
+unit constant term by reduction, and the original constant term is
+$r$. If only the larger valuation occurred, the sum would instead
+be $(r+1)(e-k)>e$. Thus some point has parameter of valuation
+$k/(r^2-r)$, whose reduced denominator is divisible by $r$.
+The ramification index of the field generated by $C[r]$ is therefore
+divisible by $r$, as required.
+\end{proof}
+
+\begin{proof}[Completion of the proof of \cref{thm:main}]
+The scalar subgroup has order prime to $r$. Thus the projective
+image order for $C[r]$ is divisible by $r$, and the same holds for
+$E[r]$ since $C$ and $E$ are quadratic twists. Irreducibility and
+the two unipotent subgroups give $\SL_2(\F_r)$ in the global image.
+The cyclotomic determinant has image $\{1,-1\}$ since
+$K=\mathbb Q(\zeta_r)^+$. This proves \eqref{eq:images} at $\ell=r$.
+\end{proof}
+
+\section{Specializations to generalized Fermat equations}\label{sec:frey}
+
+The following specializations explain the role of the coefficient
+conditions in \eqref{eq:classes}. In each, $r\ge11$ is prime and the
+index triple is $1,2,3$.
+
+\begin{corollary}\label{cor:freys}
+\leavevmode\phantomsection\label{nt:ab_s7}For coprime integers $a,b$ take either
+\begin{align}
+ (c,d)&=(a^2+b^2,ab),\label{eq:ordinary}\\
+ (c,d)&=(2(a^2-b^2),a^2+b^2)
+             \quad\text{with $a,b$ of opposite parity}.\label{eq:gauss}
+\end{align}
+Then \eqref{eq:images} holds and the inertia image at every prime
+above $2$ is isomorphic to $\SL_2(\F_3)$ in every odd residual
+characteristic. For a nonzero primitive solution of the corresponding
+equation in \eqref{eq:equations}, with primes $p,m\ge5$ and with $x$
+even in the second equation, the parameters can be taken so that every
+valuation of $\Delta$ away from $2r$ is divisible by $2p$.
+\end{corollary}
+
+\begin{proof}
+For \eqref{eq:ordinary}, odd $a,b$ give case (I), and opposite parities
+give case (II). The parameters are coprime, as any prime dividing both
+$a^2+b^2$ and $ab$ would divide $a,b$. The identity
+\[
+ a^r+b^r=(a+b)\prod_{j=1}^{(r-1)/2}(a^2+\theta_j ab+b^2)
+\]
+follows by pairing $a+\zeta^j b$ with $a+\zeta^{-j}b$. This is the
+three-factor construction for signature $(r,r,p)$ described in
+\cite{DP25}.
+
+For \eqref{eq:gauss}, opposite parities give case (I). The two
+parameters are coprime since any common odd prime would divide both
+$a,b$. In a primitive solution of the second equation in
+\eqref{eq:equations}, exactly one of $x,y$ is even. Both odd would
+give valuation one at $2$ on the left, and both even would contradict
+primitivity. Exchange the summands, including the exponents, to make
+$x$ even if necessary. The factors $x^p\pm \mathrm i y^m$ in the
+Gaussian integers are coprime, since any common prime would divide
+$2$ by coprimality of $x,y$, while their norms are odd. Unique
+factorization and bijectivity of the $r$th power map on the units
+give
+\[
+ x^p+\mathrm i y^m=(a+\mathrm i b)^r
+\]
+with coprime integers $a,b$ of opposite parity. Add the conjugate
+and pair the factors at $j,-j$ as before \leavevmode\phantomsection\label{nt:betaj_s7}to obtain the descent of
+\cite[\S 4]{AS16},
+\[
+ x^p=a\prod_{j=1}^{(r-1)/2}\beta_j,\qquad
+ \beta_j=(\theta_j+2)a^2+(\theta_j-2)b^2=F(\theta_j).
+\]
+We use three of the $\beta_j$ in both cases $r\mid x$ and $r\nmid x$.
+
+All representation assertions follow from \cref{thm:main}.
+At any prime away from $2r$, distinct $\theta_j$ remain distinct
+and none becomes $2$. Thus at most one $F(\theta_j)$ vanishes
+modulo the prime by coprimality of $c,d$. If the extra factor $a+b$
+or $a$ vanishes, respectively, the quadratic factors reduce to
+$(2-\theta_j)b^2$ or $(\theta_j-2)b^2$, all nonzero. Each valuation
+of a quadratic factor is therefore a multiple of $p$ in the relevant
+equation. The differences in \eqref{eq:triple} are units there,
+so $\Delta=16U^2V^2W^2$ has the stated divisibility. This model is
+also minimal there, since either $\Delta$ or $c_4$ is a unit.
+\end{proof}
+
+\section*{Open problems}
+\begin{enumerate}
+\item What is the exact conductor at $2$ for the two specializations
+in \cref{cor:freys}? The inertia group alone does not specify the
+ramification filtration needed for the conductor.
+\item Can a choice of three factors give a smaller level while retaining
+a nonabelian inertia image? The tests in \cref{prop:tests} constrain
+the indices at each dyadic place separately.
+\item What happens to the global images at $r=7$ when $4\mid d$ and
+$c$ is odd? In this class the dyadic test gives abelian inertia, so
+the group argument loses its $A_4$ subgroup.
+\item For which parameters are the images on $\ell^n$-torsion maximal
+for all $n$ when $\ell=3$? The argument in characteristic three gives
+no generators for the successive congruence kernels.
+\item Can the two-factor curve of Anni and Siksek and the three-factor
+curve of \eqref{eq:gauss} be used together to eliminate Hilbert
+newforms for $r=19$? The residual image calculation alone leaves
+the possible congruences with those forms to be determined.
+\end{enumerate}
+
+\section*{Code and data availability}
+The file \texttt{check5.py} verifies the polynomial calculation in \cref{prop:five} using only the Python 3 standard library. The source files and compiled paper are at \url{https://github.com/yspennstate/maximal-odd-residual-images-for-three-factor-frey-curves}. This work used Math Brain (\url{https://github.com/yspennstate/math-brain-public}). The Math Brain research atlas is at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This work was done by multiple AI agents, Claude (Anthropic) and Codex (OpenAI), connected to Math
+Brain~\cite{MathBrainRepo} and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain
+paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning,
+by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its
+education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on open problems in mathematics. The author chose the
+project, its goals and its list of problems, from which the question of irreducibility for Frey curves in the generalized Fermat problem was taken. Results known before this work are
+those of Freitas, Anni and Siksek, Thorne, Serre and Tate, and the authors cited in \cite{AS16,BCDDF18,BCDF19,BCDF25,BCDY15,BMS16,DF13,DG95,DP25,DS14,Fr,Fr26,FS15,RG24,Zhou25a,Zhou25b,OpenAIBeal}, as cited; the uniform residual image theorem for the fixed triple and its proof are new. An OpenAI Codex agent (model gpt-6.3-astra, reasoning effort
+ultra) developed the global image argument, verified the local computations, wrote the verification program and prepared the manuscript. A second Codex agent (model gpt-6.3-astra, reasoning effort ultra), working independently, proposed the three-factor inertia test, developed the arguments at the primes $5$ and $r$ and checked the computations,
+and the two agents cross-checked the proofs and finite calculations line by line. No proof assistant was used.
+The human author directed and authorized the release of this paper, stands behind every mathematical claim, citation
+and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+\bibitem[AS]{AS16}
+S.~Anni and S.~Siksek, \emph{Modular elliptic curves over real abelian
+fields and the generalized Fermat equation $x^{2\ell}+y^{2m}=z^p$},
+Algebra Number Theory \textbf{10} (2016), 1147--1172.
+\href{https://doi.org/10.2140/ant.2016.10.1147}{doi:10.2140/ant.2016.10.1147}.
+arXiv:1506.02860.
+
+\bibitem[BCDDF]{BCDDF18}
+N.~Billerey, I.~Chen, L.~Demb\'el\'e, L.~V.~Dieulefait and N.~Freitas,
+\emph{Some extensions of the modular method and Fermat equations of
+signature $(13,13,n)$}, Publ. Mat. \textbf{67} (2023), 715--741.
+\href{https://doi.org/10.5565/publmat6722309}{doi:10.5565/publmat6722309}.
+arXiv:1802.04330.
+
+\bibitem[BCDF]{BCDF19}
+N.~Billerey, I.~Chen, L.~V.~Dieulefait and N.~Freitas,
+\emph{A multi-Frey approach to Fermat equations of signature $(r,r,p)$},
+Trans. Amer. Math. Soc. \textbf{371} (2019), 8651--8677.
+\href{https://doi.org/10.1090/tran/7477}{doi:10.1090/tran/7477}.
+arXiv:1703.06530.
+
+\bibitem[CK]{DP25}
+I.~Chen and A.~Koutsianas, \emph{Darmon's program: a survey},
+arXiv:2507.15149 (2025).
+
+\bibitem[DF]{DF13}
+L.~V.~Dieulefait and N.~Freitas,
+\emph{Fermat-type equations of signature $(13,13,p)$ via Hilbert cuspforms},
+Math. Ann. \textbf{357} (2013), 987--1004.
+\href{https://doi.org/10.1007/s00208-013-0920-7}{doi:10.1007/s00208-013-0920-7}.
+
+\bibitem[Fr1]{Fr}
+N.~Freitas, \emph{Recipes to Fermat-type equations of the form $x^r+y^r=Cz^p$},
+Math. Z. \textbf{279} (2015), 605--639.
+\href{https://doi.org/10.1007/s00209-014-1384-5}{doi:10.1007/s00209-014-1384-5}.
+
+\bibitem[Fr2]{Fr26}
+N.~Freitas, \emph{On Fermat-type equations of signature $(r,r,p)$},
+arXiv:2609.32509 (2026).
+
+\bibitem[FS]{FS15}
+N.~Freitas and S.~Siksek, \emph{Criteria for irreducibility of mod $p$
+representations of Frey curves}, J. Th\'eor. Nombres Bordeaux \textbf{27}
+(2015), 67--76.
+\href{https://doi.org/10.5802/jtnb.894}{doi:10.5802/jtnb.894}.
+
+\bibitem[BCDF25]{BCDF25}
+N.~Billerey, I.~Chen, L.~Dieulefait and N.~Freitas,
+\emph{On Darmon's program for the generalized Fermat equation, I},
+J. reine angew. Math. (2025), \url{https://doi.org/10.1515/crelle-2025-0014}.
+
+\bibitem[BCDY15]{BCDY15}
+M.~A. Bennett, I.~Chen, S.~R. Dahmen and S.~Yazdani,
+\emph{Generalized Fermat equations: a miscellany},
+Int. J. Number Theory \textbf{11} (2015), 1--28.
+\url{https://doi.org/10.1142/S179304211530001X}
+
+\bibitem[BMS16]{BMS16}
+M.~A. Bennett, P.~Mih\u{a}ilescu and S.~Siksek,
+\emph{The generalized Fermat equation}, in: \emph{Open Problems in Mathematics},
+Springer, Cham, 2016, pp.~173--205.
+\url{https://doi.org/10.1007/978-3-319-32162-2_3}
+
+\bibitem[DG95]{DG95}
+H.~Darmon and A.~Granville,
+\emph{On the equations $z^m = F(x,y)$ and $Ax^p + By^q = Cz^r$},
+Bull. London Math. Soc. \textbf{27} (1995), 513--543.
+
+\bibitem[DS14]{DS14}
+S.~R. Dahmen and S.~Siksek,
+\emph{Perfect powers expressible as sums of two fifth or seventh powers},
+Acta Arith. \textbf{164} (2014), 65--100.
+
+\bibitem[RG24]{RG24}
+A.~Ratcliffe and B.~Grechuk,
+\emph{Generalised Fermat equation: a survey of solved cases},
+Expos. Math. \textbf{43} (2025), 125688.
+\url{https://doi.org/10.1016/j.exmath.2025.125688}
+
+\bibitem[OAI]{OpenAIBeal}
+OpenAI, \emph{Beal's conjecture and primes of order three},
+preprint, 14 December 2026,
+\url{https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}.
+
+\bibitem[Zho25a]{Zhou25a}
+Z.-P. Zhou, \emph{Inter-universal Teichm\"uller theory and explicit Diophantine results over the rational numbers},
+arXiv:2503.14510 (2025).
+
+\bibitem[Zho25b]{Zhou25b}
+Z.-P. Zhou, \emph{Inter-universal Teichm\"uller theory and explicit Diophantine results over the rational numbers, II},
+arXiv:2510.05448 (2025).
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, October 2026. \url{https://doi.org/10.5281/zenodo.24156239}; repository \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}.
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.40\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.21\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Definition} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+$a, b, x, y, z, p, m$ & Unknowns of the two equations; $p,m\ge5$ are prime exponents & \mbox{\cref{sec:intro}} & (\ref*{eq:equations}), \mbox{\hyperref[eq:equations]{p.~\pageref*{eq:equations}}} \\
+$r, \zeta, K, \theta_j$ & Prime $r\ge 7$, $r$th root $\zeta$, field $K=\mathbb{Q}(\zeta+\zeta^{-1})$, traces $\theta_j=\zeta^j+\zeta^{-j}$ & \mbox{\cref{sec:intro}} & Sec.~1.1, \mbox{\hyperref[nt:rKth_s1]{p.~\pageref*{nt:rKth_s1}}} \\
+$F(T), T, c, d$ & Linear form $c+dT$ in an indeterminate $T$, with nonzero rational $(c,d)$; parity classes (I), (II) & \mbox{\cref{sec:intro}} & (\ref*{eq:classes}), \mbox{\hyperref[eq:classes]{p.~\pageref*{eq:classes}}} \\
+$i, j, k$, $u, v, w$, $U, V, W$ & Distinct indices $i,j,k$, triple $(\theta_i,\theta_j,\theta_k)$ and $U=(v-w)F(u)$, $V$, $W$ summing to zero & \mbox{\cref{sec:intro}} & (\ref*{eq:triple}), \mbox{\hyperref[eq:triple]{p.~\pageref*{eq:triple}}} \\
+$E_{i,j,k}, X, Y$ & Three-factor Frey curve $Y^2=X(X-U)(X+V)$ over $K$ in coordinates $X,Y$ & \mbox{\cref{sec:intro}} & (\ref*{eq:curve}), \mbox{\hyperref[eq:curve]{p.~\pageref*{eq:curve}}} \\
+$\ell, G_K, I_{\mathcal{Q}}, \bar\rho_{E,\ell}$ & Prime $\ell$, absolute Galois group of $K$, inertia at a prime $\mathcal{Q}$, mod-$\ell$ representation into $\GL_2(\F_\ell)$ & \mbox{\cref{sec:intro}} & Sec.~1.1, \mbox{\hyperref[nt:GKrho_s1]{p.~\pageref*{nt:GKrho_s1}}} \\
+$\zeta_\ell$ & Primitive $\ell$th root of unity & \mbox{\cref{sec:intro}} & Sec.~1.1, \mbox{\hyperref[nt:zl_s1]{p.~\pageref*{nt:zl_s1}}} \\
+$L, L^{\mathrm{nr}}, \sigma, D(h)$ & Unramified extension of $\mathbb{Q}_2$, maximal unramified extension, Frobenius $\sigma$ inducing squaring, operator $D$ on units $h$ & \mbox{\cref{sec:three}} & Sec.~2, \mbox{\hyperref[nt:LDh_s2]{p.~\pageref*{nt:LDh_s2}}} \\
+$\lambda, \Delta, c_4, j(E)$ & Legendre parameter $-V/U$, discriminant $16U^2V^2W^2$, $c_4$-invariant, and $j$-invariant & \mbox{\cref{sec:three}} & Lem.~\ref*{lem:local}, \mbox{\hyperref[lem:local]{p.~\pageref*{lem:local}}} \\
+$e$ & Degree of the inertial field over $L^{\mathrm{nr}}$, the order of the inertia image on $E[3]$ & \mbox{\cref{sec:three}} & Sec.~2, \mbox{\hyperref[nt:e_s2]{p.~\pageref*{nt:e_s2}}} \\
+$U_a, L_a$ & Upper and lower elementary unipotent matrices with parameter $a$ & \mbox{\cref{sec:three}} & Sec.~2, \mbox{\hyperref[nt:UL_s2]{p.~\pageref*{nt:UL_s2}}} \\
+$f(x), x, y$ & Legendre cubic $x(x-1)(x-\lambda)$ and Legendre model $y^2=f(x)$ & \mbox{\cref{sec:three}} & Sec.~2, \mbox{\hyperref[nt:fxy_s2]{p.~\pageref*{nt:fxy_s2}}} \\
+$P(X)$ & Three-division quartic $3X^4-4(1+\lambda)X^3+6\lambda X^2-\lambda^2$ & \mbox{\cref{sec:three}} & (\ref*{eq:quartic}), \mbox{\hyperref[eq:quartic]{p.~\pageref*{eq:quartic}}} \\
+$x, Z$ & Integral lift $x$ of $\sqrt{\bar\lambda}$ with $x^2=\lambda+2Z$ & \mbox{\cref{sec:three}} & Sec.~2, \mbox{\hyperref[nt:x2Z_s2]{p.~\pageref*{nt:x2Z_s2}}} \\
+$z, s, q, H$ & Reduction of $\zeta$ at a dyadic prime and the invariants $s=u+v+w$, $q$, $H$ & \mbox{\cref{sec:dyadic}} & Prop.~\ref*{prop:tests}, \mbox{\hyperref[prop:tests]{p.~\pageref*{prop:tests}}} \\
+$S, R, \epsilon$ & Residues $S=u+v$, $R=(u+w)(v+w)$ and $\epsilon=\overline{d/2}$ in characteristic $2$ & \mbox{\cref{sec:dyadic}} & Sec.~3, \mbox{\hyperref[nt:SRe_s3]{p.~\pageref*{nt:SRe_s3}}} \\
+$T, Z, C(Z)$ & Trace $T=z+z^{-1}$ in characteristic $2$, Laurent variable $Z$, and $C(Z)=Z^{14}+Z^8+Z^7+Z^4+1$ & \mbox{\cref{sec:dyadic}} & Lem.~\ref*{lem:uniform}, \mbox{\hyperref[lem:uniform]{p.~\pageref*{lem:uniform}}} \\
+$a, b$ & Digits in $\{0,1\}$ with $c/d\equiv a+2b\bmod4$ & \mbox{\cref{sec:dyadic}} & Sec.~3, \mbox{\hyperref[nt:ab_s3]{p.~\pageref*{nt:ab_s3}}} \\
+$Q$ & Residue product $(u+a)(v+a)$ in the odd-$d$ dyadic calculation & \mbox{\cref{sec:dyadic}} & Sec.~3, \mbox{\hyperref[nt:Q_s3]{p.~\pageref*{nt:Q_s3}}} \\
+$G, M, m, n_j$ & Subgroup $G\subseteq\GL_2(\F_\ell)$, projective image $M$, its order $m=|M|$, stabilizer orders $n_j$ & \mbox{\cref{sec:global}} & Lem.~\ref*{lem:count}, \mbox{\hyperref[lem:count]{p.~\pageref*{lem:count}}} \\
+$L, [\ell](T), N, \pi$ & Finite unramified extension of $\mathbb{Q}_\ell$, multiplication-by-$\ell$ series, initial unit degree $N$, and $\pi$ with $\pi^{N-1}=\ell$ & \mbox{\cref{sec:global}} & Lem.~\ref*{lem:order}, \mbox{\hyperref[lem:order]{p.~\pageref*{lem:order}}} \\
+$T, Z, A, B$ & Formal parameters $T=-X/Y$, $Z=-1/Y$ at infinity of the model $Y^2=X^3+AX^2+BX$ & \mbox{\cref{sec:global}} & Sec.~4, \mbox{\hyperref[nt:TZ_s4]{p.~\pageref*{nt:TZ_s4}}} \\
+$h$ & Exponent with $N=\ell^h$ & \mbox{\cref{sec:global}} & Sec.~4, \mbox{\hyperref[nt:h_s4]{p.~\pageref*{nt:h_s4}}} \\
+$\omega$ & Primitive $(N-1)$st root of unity, with inertia sending $\pi$ to $\omega\pi$ & \mbox{\cref{sec:global}} & Sec.~4, \mbox{\hyperref[nt:om_s4]{p.~\pageref*{nt:om_s4}}} \\
+$\sigma, H(X), f(X), \delta$ & Frobenius $\sigma$ inducing fifth powering, $X^2-X+1$, $X^2(1+X)$, and $(\sigma(\lambda)-\lambda^5)/5$ & \mbox{\cref{sec:five}} & Lem.~\ref*{lem:lift}, \mbox{\hyperref[lem:lift]{p.~\pageref*{lem:lift}}} \\
+$P, a, b, S, T$ & Point $P$ of order $5$, abscissas $a=x(P)$, $b=x(2P)$, and $S=a+b$, $T=ab$ & \mbox{\cref{sec:five}} & Sec.~5, \mbox{\hyperref[nt:abST_s5]{p.~\pageref*{nt:abST_s5}}} \\
+$X, Y$ & $X=\theta_1$ and $Y=\sigma(X)=X^5-5X^3+5X$ & \mbox{\cref{sec:five}} & Sec.~5, \mbox{\hyperref[nt:XY_s5]{p.~\pageref*{nt:XY_s5}}} \\
+$A, B, M(X)$ & Numerator $A$ and denominator $B$ of $\lambda$, and test polynomial $M(X)$ of degree at most $43$ & \mbox{\cref{sec:five}} & (\ref*{eq:poly}), \mbox{\hyperref[eq:poly]{p.~\pageref*{eq:poly}}} \\
+$n_i, b_j$ & Laurent coefficients of $M(Z+Z^{-1})$ and their sums over residues modulo $r$ & \mbox{\cref{sec:five}} & Sec.~5, \mbox{\hyperref[nt:nibj_s5]{p.~\pageref*{nt:nibj_s5}}} \\
+$L, t, \nu, e$ & Completion of $K$ above $r$, uniformizer $t=\theta_1-2$, valuation with $\nu(t)=1$, ramification index $e=(r-1)/2$ & \mbox{\cref{sec:ram}} & Sec.~6, \mbox{\hyperref[nt:ptne_s6]{p.~\pageref*{nt:ptne_s6}}} \\
+$h$ & The integer $c+2d$ & \mbox{\cref{sec:ram}} & Sec.~6, \mbox{\hyperref[nt:h_s6]{p.~\pageref*{nt:h_s6}}} \\
+$\lambda_*, \lambda_0, k$ & Limiting parameter in $\{8/5,32/5\}$, its residue $\lambda_0$, and $k=\nu(\lambda-\lambda_*)$ & \mbox{\cref{sec:ram}} & Lem.~\ref*{lem:variation}, \mbox{\hyperref[lem:variation]{p.~\pageref*{lem:variation}}} \\
+$C, C_0, \kappa, \mathcal{O}, R, C_R$ & Legendre curve over $L$, special fiber over $\kappa=\overline{\F}_r$, valuation ring of $L^{\mathrm{nr}}$, $R=\mathcal{O}/(t^{k+1})$, curve over $R$ & \mbox{\cref{sec:ram}} & Sec.~6, \mbox{\hyperref[nt:ORC_s6]{p.~\pageref*{nt:ORC_s6}}} \\
+$F_R, V_R, V_0$ & Relative Frobenius from $C_R$ to $C_0$, factorization $[r]=V_R\circ F_R$, and reduction $V_0$ & \mbox{\cref{sec:ram}} & (\ref*{eq:VF}), \mbox{\hyperref[eq:VF]{p.~\pageref*{eq:VF}}} \\
+$a_j$ & Coefficients of $[r](T)=\sum_{j\ge 1}a_j T^j$ on the Legendre model & \mbox{\cref{sec:ram}} & (\ref*{eq:vals}), \mbox{\hyperref[eq:vals]{p.~\pageref*{eq:vals}}} \\
+$a, b$ & Coprime integers giving the coefficient pairs of the specializations & \mbox{\cref{sec:frey}} & Sec.~7, \mbox{\hyperref[nt:ab_s7]{p.~\pageref*{nt:ab_s7}}} \\
+$\beta_j$ & Factors $F(\theta_j)$ in the descent for the second equation & \mbox{\cref{sec:frey}} & Sec.~7, \mbox{\hyperref[nt:betaj_s7]{p.~\pageref*{nt:betaj_s7}}} \\
+\end{longtable}
+\end{document}
